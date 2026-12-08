@@ -1,0 +1,60 @@
+@baseUrl = http://localhost:3000/v1/bookings
+
+### List bookings
+GET {{baseUrl}}?page=1&limit=10
+
+### Filter by room and date
+GET {{baseUrl}}?room=R301&date=2025-03-10
+
+### Search by bookedBy
+GET {{baseUrl}}/search?q=ananda
+
+### Get a booking
+GET {{baseUrl}}/1
+
+### Create a booking
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "Nicha",
+  "date": "2025-03-15",
+  "startHour": 9,
+  "hours": 2
+}
+
+### Update a booking
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "startHour": 10
+}
+
+### Delete a booking
+DELETE {{baseUrl}}/10
+
+### Invalid: date is not a valid YYYY-MM-DD date
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "Nicha",
+  "date": "2025-02-30",
+  "startHour": 9,
+  "hours": 2
+}
+
+### Invalid: startHour is outside the allowed range
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "Nicha",
+  "date": "2025-03-15",
+  "startHour": 19,
+  "hours": 2
+}

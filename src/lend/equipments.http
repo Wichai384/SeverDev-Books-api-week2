@@ -1,0 +1,51 @@
+@baseUrl = http://localhost:3000/v1/equipments
+
+### List equipments
+GET {{baseUrl}}?page=1&limit=10
+
+### Filter by type and status
+GET {{baseUrl}}?type=camera&status=available
+
+### Search by equipment name
+GET {{baseUrl}}/search?q=gopro
+
+### Get an equipment
+GET {{baseUrl}}/1
+
+### Create an equipment
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Nikon Z50",
+  "type": "camera",
+  "status": "available",
+  "pricePerDay": 250,
+  "year": 2567
+}
+
+### Update an equipment
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "status": "available"
+}
+
+### Delete an equipment
+DELETE {{baseUrl}}/10
+
+### Invalid: equipment type is not supported
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Test equipment",
+  "type": "phone",
+  "status": "available",
+  "pricePerDay": 100,
+  "year": 2567
+}
+
+### Invalid: status filter is not supported
+GET {{baseUrl}}?status=lost

@@ -1,0 +1,51 @@
+@baseUrl = http://localhost:3000/v1/menus
+
+### List menus
+GET {{baseUrl}}?page=1&limit=10
+
+### Filter by shop and maximum price
+GET {{baseUrl}}?shop=ครัวอิ่มใจ&maxPrice=60
+
+### Search menu name or shop
+GET {{baseUrl}}/search?q=ชื่นใจ
+
+### Get a menu
+GET {{baseUrl}}/1
+
+### Create a menu
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "ข้าวไข่เจียว",
+  "shop": "ครัวอิ่มใจ",
+  "category": "rice",
+  "price": 45,
+  "spicyLevel": 0
+}
+
+### Update a menu
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "price": 60
+}
+
+### Delete a menu
+DELETE {{baseUrl}}/10
+
+### Invalid: price is below the allowed range
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "เมนูทดสอบ",
+  "shop": "ครัวอิ่มใจ",
+  "category": "rice",
+  "price": 5,
+  "spicyLevel": 0
+}
+
+### Invalid: maxPrice must be a non-negative integer
+GET {{baseUrl}}?maxPrice=-1
