@@ -1,0 +1,73 @@
+@host = http://localhost:3000/v1
+
+### 1. list with pagination
+GET {{host}}/books?page=1&limit=3
+
+### 2. invalid page
+GET {{host}}/books?page=0
+
+### 3. invalid limit
+GET {{host}}/books?limit=100
+
+### 4. invalid category
+GET {{host}}/books?category=unknown
+
+### 5. invalid search
+GET {{host}}/books/search?q=
+
+### 6. create with validation errors
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "author": "ผู้ทดสอบ",
+  "category": "programming",
+  "price": -1,
+  "year": 2567
+}
+
+### 7. create with string price
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "หนังสือทดสอบ",
+  "author": "ผู้ทดสอบ",
+  "category": "programming",
+  "price": "แพงมาก",
+  "year": 2567
+}
+
+### 8. mass assignment should be stripped
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "หนังสือแทรกแซงรหัส",
+  "author": "ผู้ทดสอบ",
+  "category": "programming",
+  "price": 300,
+  "year": 2567,
+  "isVerified": true
+}
+
+### 9. empty PATCH
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{}
+
+### 10. strict PATCH rejects unknown keys
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{
+  "id": 99
+}
+
+### 11. invalid route parameter
+GET {{host}}/books/abc
+
+### 12. route parameter not found
+GET {{host}}/books/99

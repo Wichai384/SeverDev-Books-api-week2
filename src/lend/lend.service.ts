@@ -43,7 +43,7 @@ export class LendService {
   }
 
   create(input: CreateEquipmentDto): Equipment {
-    const item: Equipment = { id: this.nextId++, ...input };
+    const item: Equipment = { ...input, id: this.nextId++ };
     this.items.push(item);
     return item;
   }

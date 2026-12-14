@@ -46,7 +46,7 @@ export class MenusService {
   }
 
   create(input: CreateMenuDto): Menu {
-    const item: Menu = { id: this.nextId++, ...input };
+    const item: Menu = { ...input, id: this.nextId++ };
     this.items.push(item);
     return item;
   }

@@ -39,7 +39,7 @@ export class BooksService {
   }
  
   create(input: Omit<Book, 'id'>): Book {
-    const book: Book = { id: this.nextId++, ...input };
+    const book: Book = { ...input, id: this.nextId++ };
     this.items.push(book);
     return book;
   }

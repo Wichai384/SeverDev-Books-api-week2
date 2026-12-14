@@ -44,7 +44,7 @@ export class BookingsService {
   }
 
   create(input: CreateBookingDto): Booking {
-    const item: Booking = { id: this.nextId++, ...input };
+    const item: Booking = { ...input, id: this.nextId++ };
     this.items.push(item);
     return item;
   }
